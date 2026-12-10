@@ -78,6 +78,40 @@
   // ---- Enquiry form: validate, then open WhatsApp or email with the message filled in.
   // There is no server. To collect submissions on the site itself, connect a form
   // service such as Formspree or Web3Forms (see README).
+  // ---- Tracking helpers (GTM: GTM-MHM82XWP). Every lead event carries a unique
+  // event_id so the browser Pixel event and the server (Stape CAPI) event can be
+  // deduplicated by Meta. GTM must pass this same value as "Event ID" in the
+  // Meta Pixel tag and as the event_id parameter to the server container.
+  window.dataLayer = window.dataLayer || [];
+  function newEventId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+  // Pushes an event and calls done() once GTM has fired its tags, or after
+  // timeoutMs if GTM is slow or blocked (ad blockers), so the visitor is never stuck.
+  function track(data, done, timeoutMs) {
+    var called = false;
+    function finish() { if (!called) { called = true; if (done) done(); } }
+    data.eventCallback = function (containerId) {
+      if (!containerId || containerId === "GTM-MHM82XWP") finish();
+    };
+    data.eventTimeout = timeoutMs || 1200;
+    window.dataLayer.push(data);
+    setTimeout(finish, (timeoutMs || 1200) + 300);
+  }
+
+  // Direct WhatsApp / email links in the contact section (not the form).
+  document.querySelectorAll("a[data-track]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      window.dataLayer.push({
+        event: "contact_click",
+        contact_method: a.dataset.track,
+        event_id: newEventId()
+      });
+      // WhatsApp link opens a new tab, so this page stays alive and tags finish.
+    });
+  });
+
   var form = document.getElementById("enquiry");
   var status = document.getElementById("form-status");
   var sendVia = "whatsapp";
@@ -126,8 +160,26 @@
       ? "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("Project enquiry from " + f.name.value.trim()) + "&body=" + encodeURIComponent(body)
       : "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent(body);
 
-    if (sendVia === "email") { window.location.href = url; }
-    else { window.open(url, "_blank", "noopener"); }
+    var leadData = {
+      event: "generate_lead",
+      lead_method: sendVia,            // "whatsapp" or "email"
+      lead_type: f.type.value,
+      lead_service: f.need.value,
+      lead_budget: f.budget.value,
+      event_id: newEventId()
+    };
+
+    if (sendVia === "email") {
+      // mailto can cancel in-flight requests in some browsers, so wait for GTM
+      // (max ~1.5 s) before handing over to the email app.
+      track(leadData, function () { window.location.href = url; }, 1200);
+    } else {
+      // Push first, then open WhatsApp in a new tab straight away. Opening must
+      // happen inside the click, or pop-up blockers stop it. This page stays open
+      // behind the new tab, so the GTM tags still finish sending.
+      window.dataLayer.push(leadData);
+      window.open(url, "_blank", "noopener");
+    }
     status.textContent = sendVia === "email"
       ? "Your email app should open with the message ready. Press send there to deliver it."
       : "WhatsApp should open with your message ready. Press send there to deliver it.";
