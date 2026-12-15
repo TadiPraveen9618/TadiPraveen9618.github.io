@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free 15-Min Meta &amp; Google Ads Audit | BuildRun Digital</title>
-  <meta name="description" content="Meta + Google Ads management with Pixel, Conversion API &amp; GA4 tracking for Andhra Pradesh &amp; Telangana businesses. Book a free 15-minute ads audit." />
+  <meta name="description" content="Meta + Google Ads management, landing pages, custom-coded websites &amp; Pixel/CAPI/GA4 tracking for Andhra Pradesh &amp; Telangana businesses." />
   <meta name="robots" content="noindex, nofollow" />
 
   <!-- Google Tag Manager -->
@@ -61,15 +61,16 @@
     }
 
     .topbar {
-      background: rgba(11, 27, 58, 0.92);
+      background: rgba(11, 27, 58, 0.95);
       border-bottom: 1px solid var(--navy-border);
-      padding: 14px 0;
+      padding: 13px 0;
     }
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .brand {
       display: flex;
@@ -88,19 +89,37 @@
       color: var(--text-muted);
       font-weight: 500;
     }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .phone-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 11px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.15s ease;
+    }
+    .phone-pill:hover { border-color: var(--teal); color: var(--lime); }
     .geo-pill {
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--teal);
       background: var(--teal-soft);
       border: 1px solid rgba(20, 184, 166, 0.35);
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
     .hero {
-      padding: 36px 0 28px;
+      padding: 34px 0 26px;
       background: radial-gradient(circle at 80% 0%, rgba(20, 184, 166, 0.18), transparent 55%),
                   linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
     }
@@ -121,8 +140,19 @@
     .hero-sub {
       color: var(--text-muted);
       font-size: 1rem;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
+    .exp-banner {
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(20, 184, 166, 0.38);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+      color: #E6EEF9;
+    }
+    .exp-banner strong { color: var(--lime); }
+
     .bullets {
       list-style: none;
       display: grid;
@@ -199,34 +229,55 @@
     }
     .proof-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin: 14px 0 12px;
+      margin: 14px 0 16px;
+    }
+    @media (min-width: 560px) {
+      .proof-grid { grid-template-columns: repeat(4, 1fr); }
     }
     .stat-box {
-      background: rgba(7, 18, 40, 0.7);
+      background: rgba(7, 18, 40, 0.75);
       border: 1px solid var(--navy-border);
       border-radius: 10px;
-      padding: 12px 10px;
+      padding: 12px 8px;
       text-align: center;
     }
     .stat-num {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       color: var(--lime);
       display: block;
     }
     .stat-lbl {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
       display: block;
     }
-    .proof-caption {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+    .exp-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      border-top: 1px solid var(--navy-border);
+      padding-top: 14px;
     }
+    .exp-list li {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      padding-left: 14px;
+      position: relative;
+    }
+    .exp-list li::before {
+      content: '▪';
+      color: var(--teal);
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .exp-list li strong { color: var(--white); }
 
     .pricing-grid {
       display: grid;
@@ -283,6 +334,7 @@
       font-size: 0.8rem;
       color: var(--text-muted);
       margin-top: 12px;
+      line-height: 1.5;
     }
 
     .form-card {
@@ -385,6 +437,20 @@
       color: var(--text-muted);
       margin-top: 12px;
     }
+    .direct-call-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--navy-border);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .direct-call-bar a {
+      color: var(--teal);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .direct-call-bar a:hover { color: var(--lime); text-decoration: underline; }
 
     .success-box {
       display: none;
@@ -463,8 +529,14 @@
       border-top: 1px solid var(--navy-border);
       padding: 22px 0 34px;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
+      line-height: 1.7;
+    }
+    footer a {
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: none;
     }
   </style>
 </head>
@@ -480,7 +552,10 @@
         <span class="brand-name">BuildRun <span>Digital</span></span>
         <span class="brand-tag">We build it, we run it</span>
       </div>
-      <span class="geo-pill">AP &amp; Telangana</span>
+      <div class="topbar-right">
+        <a href="tel:+919618597379" class="phone-pill">📞 +91 96185 97379</a>
+        <span class="geo-pill">AP &amp; Telangana</span>
+      </div>
     </div>
   </header>
 
@@ -490,21 +565,25 @@
         <span class="eyebrow">For Hyderabad, Vijayawada, Vizag &amp; Guntur Businesses</span>
         <h1>Your ads are running. <span>Are they bringing customers?</span></h1>
         <p class="hero-sub">
-          Stop guessing with the Boost button. We build your conversion tracking, fix your funnel, and manage your Meta + Google Ads so every rupee is accountable.
+          Stop guessing with the Boost button. We build your landing page, set up full conversion tracking, and manage your Meta + Google Ads so every rupee is accountable.
         </p>
+
+        <div class="exp-banner">
+          <strong>Hands-On Performance Experience:</strong> 2.5 years running Meta &amp; Google Ads — including ~<strong>₹70 lakh in Meta + Google ad spend</strong> over ~6 months for <strong>HUSLE Lifestyle</strong> (in a 2-person team with a senior marketer) — plus dedicated web development support for custom-coded websites.
+        </div>
 
         <ul class="bullets">
           <li>
             <span class="check-icon">✓</span>
-            <span><strong>Meta + Google Managed Together:</strong> One local team running creatives, search intent, and daily optimisation under one roof.</span>
+            <span><strong>We Build It:</strong> High-converting landing pages built for ad traffic—plus full custom-coded websites handled by our development partner <strong>K. Sandeep (8 years dev experience)</strong>.</span>
           </li>
           <li>
             <span class="check-icon">✓</span>
-            <span><strong>Full Tracking Setup (Pixel + CAPI + GA4):</strong> Server-side conversion tracking so you see exactly which ad brought each enquiry.</span>
+            <span><strong>We Run It (2.5 Years Meta + Google Ads):</strong> Ad creatives, search intent, and daily optimisation managed together—with weekly plain-English WhatsApp reports.</span>
           </li>
           <li>
             <span class="check-icon">✓</span>
-            <span><strong>Weekly WhatsApp Report:</strong> Clear numbers every week—spend, leads, and cost per lead in plain English.</span>
+            <span><strong>Complete Tracking Setup (Pixel + CAPI + GA4 + GTM):</strong> Server-side conversion tracking so you see exactly which ad brought each enquiry.</span>
           </li>
         </ul>
 
@@ -516,25 +595,32 @@
     <section>
       <div class="container">
         <div class="proof-card">
-          <div class="section-label">Verified Campaign Proof</div>
-          <h2 class="section-title">Real Estate Lead Campaign (AP / Telangana)</h2>
+          <div class="section-label">Team Experience &amp; Verified Proof</div>
+          <h2 class="section-title">Ads, Landing Pages, Tracking &amp; Custom Code Under One Roof</h2>
           <div class="proof-grid">
             <div class="stat-box">
+              <span class="stat-num">~₹70L</span>
+              <span class="stat-lbl">Ad Spend (HUSLE)</span>
+            </div>
+            <div class="stat-box">
               <span class="stat-num">27</span>
-              <span class="stat-lbl">Tracked Leads</span>
+              <span class="stat-lbl">Leads @ ₹57 Each</span>
             </div>
             <div class="stat-box">
-              <span class="stat-num">₹57</span>
-              <span class="stat-lbl">Cost Per Lead</span>
+              <span class="stat-num">2.5 Yrs</span>
+              <span class="stat-lbl">Meta &amp; Google Ads</span>
             </div>
             <div class="stat-box">
-              <span class="stat-num">3.20%</span>
-              <span class="stat-lbl">Ad CTR</span>
+              <span class="stat-num">8 Yrs</span>
+              <span class="stat-lbl">Dev Partner Exp.</span>
             </div>
           </div>
-          <p class="proof-caption">
-            Actual Meta Ads Manager snapshot (₹1,548.46 spent, 175 clicks, 27 form leads at ₹57.35 CPL). Every campaign starts with clean tracking so you measure real enquiries—not likes.
-          </p>
+          <ul class="exp-list">
+            <li><strong>Meta &amp; Google Ads (Tadi Praveen — 2.5 Years):</strong> Hands-on with about <strong>₹70 lakh of Meta + Google ad spend</strong> in ~6 months for <strong>HUSLE Lifestyle</strong>, working in a 2-person team with a senior marketer.</li>
+            <li><strong>Real Estate Meta Lead Campaign:</strong> Generated <strong>27 form leads at ₹57 each</strong> (₹1,548 spent, 3.20% CTR) with end-to-end conversion tracking.</li>
+            <li><strong>Landing Pages &amp; Analytics Setup:</strong> Custom conversion landing pages plus Meta Pixel, Server-Side Conversions API (CAPI), GA4, and Google Tag Manager (GTM) setup.</li>
+            <li><strong>Custom-Coded Websites (K. Sandeep — 8 Years Developer Experience):</strong> Need a full custom-coded website? Our senior developer partner K. Sandeep builds clean, production-grade code websites tailored to your business.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -558,11 +644,11 @@
           <div class="price-card">
             <div class="price-name">Landing Page + Tracking</div>
             <div class="price-amount">₹12,000 <span>one-time</span></div>
-            <p class="price-desc">High-converting page + Meta Pixel, Server-Side CAPI &amp; GA4 installed.</p>
+            <p class="price-desc">Conversion landing page + Meta Pixel, Server-Side CAPI, GA4 &amp; GTM installed.</p>
           </div>
         </div>
         <p class="pricing-footnote">
-          *Ad spend is paid directly to Meta/Google from your own account. Plans are month-to-month—cancel anytime.
+          *Ad spend is paid directly to Meta/Google from your own account. Plans are month-to-month—cancel anytime. Need a full custom-coded website? Ask during your call for a custom quote from K. Sandeep.
         </p>
       </div>
     </section>
@@ -574,7 +660,7 @@
             <div class="section-label">Free 15-Minute Ads Audit</div>
             <h2 class="section-title">See What Is Leaking in Your Ads</h2>
             <p class="form-intro">
-              Fill in 5 quick details. We review your setup and call you within 15 minutes during business hours (9 AM – 8 PM IST).
+              Fill in 5 quick details. Praveen reviews your setup and calls you within 15 minutes during business hours (9 AM – 8 PM IST).
             </p>
 
             <div id="form-error" class="error-msg" role="alert"></div>
@@ -635,13 +721,17 @@
               <button type="submit" id="submit-btn" class="cta-btn">Claim My Free 15-Min Audit →</button>
               <p class="trust-note">No pushy sales pitch. Just 3 concrete fixes you can apply immediately.</p>
             </form>
+
+            <div class="direct-call-bar">
+              Prefer speaking directly? Call Praveen at <a href="tel:+919618597379">+91 96185 97379</a> (9 AM – 8 PM IST)
+            </div>
           </div>
 
           <div id="success-box" class="success-box" aria-live="polite">
             <div class="success-badge">✓</div>
             <h3>Audit Request Confirmed!</h3>
             <p>
-              Thanks, <strong id="confirm-name"></strong>. Praveen from BuildRun Digital will call you within <strong>15 minutes</strong> during business hours (9 AM – 8 PM IST) to schedule your 15-minute live audit.
+              Thanks, <strong id="confirm-name"></strong>. Praveen from BuildRun Digital will call you within <strong>15 minutes</strong> during business hours (9 AM – 8 PM IST) from <strong>+91 96185 97379</strong> to schedule your 15-minute live audit.
             </p>
             <a id="wa-followup-link" href="#" target="_blank" rel="noopener" class="wa-btn">
               Want a Faster Reply? Message on WhatsApp →
@@ -662,11 +752,11 @@
           </details>
           <details>
             <summary>Do I own my Ad Account, Pixel, and data?</summary>
-            <p>100% yes. Ads run inside your own Meta Business Manager and Google Ads account, and you pay ad spend directly to Meta/Google with full billing transparency.</p>
+            <p>Yes. Ads run inside your own Meta Business Manager and Google Ads account, and you pay ad spend directly to Meta/Google with full billing transparency.</p>
           </details>
           <details>
             <summary>What happens during the 15-minute audit call?</summary>
-            <p>We review your current ads (or competitors if you are just starting), inspect tracking gaps (Pixel, CAPI, GA4), and give you 3 practical fixes—whether you hire us or not.</p>
+            <p>We review your current ads (or competitors if you are just starting), inspect tracking gaps (Pixel, CAPI, GA4, GTM), and give you 3 practical fixes—whether you hire us or not.</p>
           </details>
         </div>
       </div>
@@ -675,7 +765,8 @@
 
   <footer>
     <div class="container">
-      © 2026 BuildRun Digital · "We build it, we run it" · Hyderabad, AP &amp; Telangana
+      © 2026 BuildRun Digital · "We build it, we run it" · Hyderabad, AP &amp; Telangana<br />
+      Call / WhatsApp Praveen: <a href="tel:+919618597379">+91 96185 97379</a>
     </div>
   </footer>
 
